@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi API en Web</title>
+</head>
+<body>
+  <h1>Resultado de la API</h1>
+  <pre id="output">Cargando...</pre>
+
+  <script>
+    const apiKey = "bc0703ca-5fd3-4503-8aff-5ef0adeeeea9"; 
+    const endpoint = "https://github.com/ibtoBJEvEtVSaRQOGuMAMPQIRyeyvfBV/AI.git"
+
+    fetch(endpoint, {
+      headers: {
+        "Authorization": "Bearer " + apiKey
+      }
+    })
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById("output").textContent =
+        JSON.stringify(data, null, 2);
+    })
+    .catch(err => {
+      document.getElementById("output").textContent =
+        "Error: " + err.message;
+    });
+  </script>
+</body>
+</html>
